@@ -31,13 +31,13 @@ const IAICollapse = (props: IAIToggleCollapseProps) => {
           borderTopRadius: 'base',
           borderBottomRadius: isOpen ? 0 : 'base',
           bg: isOpen
-            ? mode('base.250', 'base.750')(colorMode)
-            : mode('base.200', 'base.800')(colorMode),
+            ? mode('base.200', 'base.750')(colorMode)
+            : mode('base.150', 'base.800')(colorMode),
           color: mode('base.900', 'base.100')(colorMode),
           _hover: {
             bg: isOpen
-              ? mode('base.300', 'base.700')(colorMode)
-              : mode('base.250', 'base.750')(colorMode),
+              ? mode('base.250', 'base.700')(colorMode)
+              : mode('base.200', 'base.750')(colorMode),
           },
           fontSize: 'sm',
           fontWeight: 600,
