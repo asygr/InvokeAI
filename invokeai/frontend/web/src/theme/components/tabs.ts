@@ -3,6 +3,7 @@ import {
   createMultiStyleConfigHelpers,
   defineStyle,
 } from '@chakra-ui/styled-system';
+import { mode } from '@chakra-ui/theme-tools';
 
 const { defineMultiStyleConfig, definePartsStyle } =
   createMultiStyleConfigHelpers(parts.keys);
@@ -16,27 +17,27 @@ const invokeAIRoot = defineStyle((_props) => {
 
 const invokeAITab = defineStyle((_props) => ({}));
 
-const invokeAITablist = defineStyle((_props) => ({
+const invokeAITablist = defineStyle((props) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: 1,
-  color: 'base.700',
+  color: mode('base.700', 'base.400')(props),
   button: {
     fontSize: 'sm',
     padding: 2,
     borderRadius: 'base',
     _selected: {
       borderBottomColor: 'base.800',
-      bg: 'accent.700',
-      color: 'accent.100',
+      bg: mode('accent.300', 'accent.700')(props),
+      color: mode('accent.900', 'accent.100')(props),
       _hover: {
-        bg: 'accent.600',
-        color: 'accent.50',
+        bg: mode('accent.200', 'accent.600')(props),
+        color: mode('accent.900', 'accent.50')(props),
       },
     },
     _hover: {
-      bg: 'base.600',
-      color: 'base.50',
+      bg: mode('base.300', 'base.700')(props),
+      color: mode('base.900', 'base.50')(props),
     },
   },
 }));

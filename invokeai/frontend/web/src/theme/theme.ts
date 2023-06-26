@@ -19,6 +19,7 @@ import { switchTheme } from './components/switch';
 import { tabsTheme } from './components/tabs';
 import { textTheme } from './components/text';
 import { textareaTheme } from './components/textarea';
+import { mode } from '@chakra-ui/theme-tools';
 
 export const theme: ThemeOverride = {
   config: {
@@ -26,11 +27,18 @@ export const theme: ThemeOverride = {
     initialColorMode: 'dark',
     useSystemColorMode: false,
   },
+  layerStyles: {
+    workareaPanel: {
+      borderRadius: 'base',
+      bg: 'base.100',
+      '.chakra-ui-dark &': { bg: 'base.850' },
+    },
+  },
   styles: {
-    global: (_props: StyleFunctionProps) => ({
+    global: (props) => ({
       body: {
-        bg: 'base.900',
-        color: 'base.50',
+        bg: mode('base.50', 'base.900')(props),
+        color: mode('base.900', 'base.50')(props),
         overflow: {
           base: 'scroll',
           xl: 'hidden',
@@ -41,7 +49,7 @@ export const theme: ThemeOverride = {
   },
   direction: 'ltr',
   fonts: {
-    body: `'InterVariable', sans-serif`,
+    body: `'Inter Variable', sans-serif`,
   },
   breakpoints: {
     base: '0em', // 0px and onwards
