@@ -1,4 +1,4 @@
-import { Tooltip, useColorMode } from '@chakra-ui/react';
+import { Tooltip, useColorMode, useToken } from '@chakra-ui/react';
 import { MultiSelect, MultiSelectProps } from '@mantine/core';
 import { useChakraThemeTokens } from 'common/hooks/useChakraThemeTokens';
 import { memo } from 'react';
@@ -26,6 +26,7 @@ const IAIMantineMultiSelect = (props: IAIMultiSelectProps) => {
     accent600,
     accent700,
   } = useChakraThemeTokens();
+  const [boxShadow] = useToken('shadows', ['dark-lg']);
   const { colorMode } = useColorMode();
 
   return (
@@ -71,7 +72,8 @@ const IAIMantineMultiSelect = (props: IAIMultiSelectProps) => {
           },
           dropdown: {
             backgroundColor: mode(base200, base800)(colorMode),
-            borderColor: mode(base400, base700)(colorMode),
+            borderColor: mode(base200, base800)(colorMode),
+            boxShadow,
           },
           item: {
             backgroundColor: mode(base200, base800)(colorMode),
